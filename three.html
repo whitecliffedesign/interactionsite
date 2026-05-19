@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <title>Three.js Starter</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+    }
+
+    body {
+      overflow: hidden;
+      background: #e9e2f7;
+      font-family: Arial, sans-serif;
+    }
+
+    #bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 40px;
+      color: #1f1a2e;
+    }
+
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="bg"></div>
+
+  <div class="content">
+    <h1>Three.js Page</h1>
+    <p>Simple rotating 3D shape in the background.</p>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.js';
+
+    const scene = new THREE.Scene();
+    scene.background = null;
+
+    const camera = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+    camera.position.z = 4;
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.getElementById('bg').appendChild(renderer.domElement);
+
+    const geometry = new THREE.TorusKnotGeometry(1, 0.3, 100, 16);
+    const material = new THREE.MeshStandardMaterial({
+      color: 0xff8ab5,
+      metalness: 0.2,
+      roughness: 0.4
+    });
+
+    const shape = new THREE.Mesh(geometry, material);
+    scene.add(shape);
+
+    const light1 = new THREE.DirectionalLight(0xffffff, 2);
+    light1.position.set(3, 3, 5);
+    scene.add(light1);
+
+    const light2 = new THREE.AmbientLight(0xffffff, 1.2);
+    scene.add(light2);
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      shape.rotation.x += 0.01;
+      shape.rotation.y += 0.01;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+  <script src="/js/scripts.js"></script>
+</body>
+</html>

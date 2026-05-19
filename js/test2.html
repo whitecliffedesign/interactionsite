@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Document</title>
+</head>
+<body>
+
+<div class="contact-section">
+
+    <div class="contact-left">
+        <h2>Contact me</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, voluptate.</p>
+    </div>
+
+    <div class="contact-right">
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your name" required>
+            <input type="email" id="email" placeholder="Your email" required>
+            <input type="tel" id="phone" placeholder="Your phone number" >
+
+            <select id="topic" required>
+                <option value="">Choose a topic</option>
+                <option value="graphic">Graphic Design</option>
+                <option value="photo">Photography</option>
+                <option value="web">Web Design</option>
+            </select>
+
+            <textarea id="messageInput" placeholder="Your message" rows="5" required></textarea>
+
+            <label>
+                <input type="radio" name="contactMethod" value="email" required>
+                Email
+            </label>
+
+            <label>
+                <input type="radio" name="contactMethod" value="phone">
+                Phone
+            </label>
+            <button type="submit">Submit</button>
+        </form>
+        <p id="message"></p>
+    </div>
+
+</div>
+
+
+
+
+
+
+    <script src="/js/scripts.js"></script>
+</body>
+</html>
